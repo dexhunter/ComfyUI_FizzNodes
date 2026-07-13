@@ -450,11 +450,11 @@ def BatchInterpolatePromptsSDXL(animation_promptsG, animation_promptsL, clip, se
     sorted_prompts_L = sorted(parsed_animation_promptsL.items(), key=lambda item: int(item[0]))
 
     # Setup containers for interpolated prompts
-    cur_prompt_series_G = pd.Series([np.nan for a in range(settings.max_frames)])
-    nxt_prompt_series_G = pd.Series([np.nan for a in range(settings.max_frames)])
+    cur_prompt_series_G = pd.Series([np.nan for a in range(settings.max_frames)], dtype=object)
+    nxt_prompt_series_G = pd.Series([np.nan for a in range(settings.max_frames)], dtype=object)
 
-    cur_prompt_series_L = pd.Series([np.nan for a in range(settings.max_frames)])
-    nxt_prompt_series_L = pd.Series([np.nan for a in range(settings.max_frames)])
+    cur_prompt_series_L = pd.Series([np.nan for a in range(settings.max_frames)], dtype=object)
+    nxt_prompt_series_L = pd.Series([np.nan for a in range(settings.max_frames)], dtype=object)
 
     # simple array for strength values
     weight_series = [np.nan] * settings.max_frames
